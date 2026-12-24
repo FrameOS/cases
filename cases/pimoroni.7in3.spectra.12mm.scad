@@ -2,7 +2,7 @@
 include <case1.scad>;
 
 /* [View settings] */
-view_mode="print_horizontal"; // [print_vertical, print_horizontal, stacked, stacked_case, exploded, only_case, only_thick_border, only_panel_cover]
+view_mode="only_kickstand"; // [print_vertical, print_horizontal, stacked, stacked_case, exploded, only_case, only_thick_border, only_panel_cover, only_kickstand, only_rear_buttons]
 
 /* [Case depth] */
 panel_cover_depth = 1.6;
@@ -10,6 +10,8 @@ panel_depth  = 3.0;
 case_depth = 12.0; // with pi zero 12mm; board minimum 5mm;
 back_depth = 1.2;
 fillet_radius = 2.5; // How round to make the case. Not used with thick borders.
+
+hole_cutout = false;
 
 /* [Panel dimensions] */
 panel_width  = 174.0;
@@ -44,6 +46,9 @@ screw_offset_left   = 4.6;
 screw_offset_right  = 4.6;
 screw_offset_top    = 4.6;
 screw_offset_bottom = 4.6;
+case_screw_hole_front_recess = false;
+case_screw_hole_flat_seat = true;
+case_screw_hole_insert_depth = 3; // With the 1 mm floor, seat 6 mm screws 4 mm from the front
 
 extra_screws_top    = [0, 0, 0, 0, 0];
 extra_screws_bottom = [0, 0, 0, 0, 0];
@@ -62,6 +67,10 @@ kickstand_leg_bridge_offset_percentage = 14;
 kickstand_hinge_top_extra_leverage = 5;
 kickstand_leg_bridge_height = 6.5;
 kickstand_depth = 6.7;
+kickstand_leg_bottom_angle = 45; // Match the previously printed case's recess
+kickstand_separate = true;
+kickstand_hinge_opening_width = 1.9;
+kickstand_hinge_reinforcement = true;
 
 /* [USB cutout] */
 usb_cutout = true;
@@ -71,6 +80,12 @@ usb_cutout_offset_y_percentage = 50;
 usb_cutout_box_width = 20;
 usb_cutout_box_height = 55;
 usb_cutout_hole_position = "top"; // [top, bottom, left, right, back]
+usb_cutout_hole_height = 4.15;
+usb_cutout_hole_offset = -0.475;
+usb_cutout_board_slot = true;
+usb_cutout_board_slot_depth = 3;
+usb_cutout_board_slot_height = 3.63;
+usb_cutout_board_slot_port_step = 0.725;
 
 /* [Hanging hole] */
 // [ [top, bottom, left, right], offset_percentage ]
@@ -84,7 +99,7 @@ sd_card_in_leg_side = "left"; // [left, right]
 sd_card_in_leg_side_side = "left"; // [left, right]
 sd_card_in_leg_y_percentage = 82.0;
 
-sd_card_in_usb_cutout = true;
+sd_card_in_usb_cutout = false;
 sd_card_in_usb_cutout_side = "left"; // [left, right]
 sd_card_in_usb_cutout_y_percentage = 80;
 
@@ -101,17 +116,19 @@ pi_pinholes_orientation = "horizontal"; // [horizontal, vertical]
 pi_pinholes_x_percentage = 50;
 pi_pinholes_y_percentage = 85;
 
-/* [Side buttons] */
-side_buttons_left = [0.2023, 0.3855, 0.5740, 0.7550];
-side_buttons_right = [];
-side_buttons_top = [];
-side_buttons_bottom = [];
-side_button_width = 9.2;
-side_button_height = 5.2;
-side_button_base = 2.0;
-side_button_base_border = 5; // adjust if setting the case depth
-side_button_base_inner = 2.5;
-side_button_fillet_radius = 1.5;
+/* [Rear buttons] */
+// Board is 174.2 x 123.2 mm; switch centres are 2 mm in from its left edge.
+rear_button_positions = [
+    for (offset = [100.5, 76.5, 52.5, 28.5])
+        [panel_border_left + (panel_width + 2 * clearance - 174.2) / 2 + 2,
+         panel_border_top + (panel_height + 2 * clearance - 123.2) / 2 + 123.2 - offset]
+];
+rear_button_switch_protrusion = 2; // Assumes the switch mounting face sits at the case's front edge
+rear_button_switch_gap = case_depth - rear_button_switch_protrusion - 0.2; // Shorten from the test print
+rear_button_tip_size = [2.6, 3]; // Width across the board edge, length along it
+rear_button_guide_depth = 4;
+rear_button_hole_gap = 0.15; // Radial clearance; adjust for your printer
+rear_button_rest_clearance = 0.25; // Nominal travel before the switch is touched
 
 /* [Debug] */
 cross_section_percentage = 0; // [0:100]
