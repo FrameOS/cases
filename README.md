@@ -54,3 +54,7 @@ flox activate -- npm run test:visual
 ```
 
 The snapshots are written to `visual-regressions/`. GitHub Actions runs the same check and fails when rendering changes any tracked PNG, deletes a stale PNG, or creates a new untracked PNG.
+
+## License
+
+Everything in this repository, including the case designs, is available under the [MIT License](./LICENSE). You're free to use, modify, share and sell it.
