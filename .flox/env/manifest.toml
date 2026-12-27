@@ -8,3 +8,5 @@ xvfb-run.pkg-path = "xvfb-run"
 xvfb-run.systems = ["aarch64-linux", "x86_64-linux"]
 gnumake.pkg-path = "gnumake"
 openscad-unstable.pkg-path = "openscad-unstable"
+mesa.pkg-path = "mesa"
+mesa.systems = ["aarch64-linux", "x86_64-linux"]

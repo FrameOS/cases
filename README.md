@@ -55,6 +55,8 @@ flox activate -- npm run test:visual
 
 The snapshots are written to `visual-regressions/`. GitHub Actions runs the same check and fails when rendering changes any tracked PNG, deletes a stale PNG, or creates a new untracked PNG.
 
+The tracked snapshots are rendered on x86-64 Linux, like in CI. Other platforms, such as macOS, draw edges slightly differently, so the check fails there even when nothing has changed. To update the snapshots from another platform, download the `visual-regressions` artifact from the failed GitHub Actions run, replace the contents of `visual-regressions/` with it, and commit.
+
 ## License
 
 Everything in this repository, including the case designs, is available under the [MIT License](./LICENSE). You're free to use, modify, share and sell it.
