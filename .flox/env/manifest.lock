@@ -9,6 +9,13 @@
       "gnumake": {
         "pkg-path": "gnumake"
       },
+      "mesa": {
+        "pkg-path": "mesa",
+        "systems": [
+          "aarch64-linux",
+          "x86_64-linux"
+        ]
+      },
       "nodejs_22": {
         "pkg-path": "nodejs_22"
       },
@@ -44,6 +51,7 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T08:07:16.514678Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -75,6 +83,7 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T08:43:45.985160Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -95,37 +104,6 @@
     {
       "attr_path": "git",
       "broken": false,
-      "derivation": "/nix/store/mpa3y57ch7a3rz55183a886hq2g4h9wm-git-2.53.0.drv",
-      "description": "Distributed version control system",
-      "install_id": "git",
-      "license": "GPL-2.0",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=549bd84d6279f9852cae6225e372cc67fb91a4c1",
-      "name": "git-2.53.0",
-      "pname": "git",
-      "rev": "549bd84d6279f9852cae6225e372cc67fb91a4c1",
-      "rev_count": 992384,
-      "rev_date": "2026-05-05T04:14:16Z",
-      "scrape_date": "2026-05-06T09:16:10.426890Z",
-      "stabilities": [
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "2.53.0",
-      "outputs_to_install": [
-        "out",
-        "out"
-      ],
-      "outputs": {
-        "doc": "/nix/store/9jcm7zadfi5wsic3kizs4x71a8dqlj83-git-2.53.0-doc",
-        "out": "/nix/store/zar16r8w28c6qjdh3xqnkjcmvjjqwi77-git-2.53.0"
-      },
-      "system": "x86_64-darwin",
-      "group": "toplevel",
-      "priority": 5
-    },
-    {
-      "attr_path": "git",
-      "broken": false,
       "derivation": "/nix/store/gz2q1wq6ckyphg0q08nq9q93g1a6x561-git-2.53.0.drv",
       "description": "Distributed version control system",
       "install_id": "git",
@@ -138,11 +116,13 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T09:52:24.820969Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
       "version": "2.53.0",
       "outputs_to_install": [
+        "out",
         "out",
         "out",
         "out",
@@ -172,6 +152,7 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T08:07:16.636127Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -205,12 +186,14 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T08:43:46.650013Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
       "version": "4.4.1",
       "outputs_to_install": [
         "man",
+        "out",
         "out"
       ],
       "outputs": {
@@ -221,39 +204,6 @@
         "out": "/nix/store/y92qq7542dy25bs8ijnrs396n5cvbrvm-gnumake-4.4.1"
       },
       "system": "aarch64-linux",
-      "group": "toplevel",
-      "priority": 5
-    },
-    {
-      "attr_path": "gnumake",
-      "broken": false,
-      "derivation": "/nix/store/zchqhprbkh124pd3vlfynvyyb0i5847q-gnumake-4.4.1.drv",
-      "description": "Tool to control the generation of non-source files from sources",
-      "install_id": "gnumake",
-      "license": "GPL-3.0-or-later",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=549bd84d6279f9852cae6225e372cc67fb91a4c1",
-      "name": "gnumake-4.4.1",
-      "pname": "gnumake",
-      "rev": "549bd84d6279f9852cae6225e372cc67fb91a4c1",
-      "rev_count": 992384,
-      "rev_date": "2026-05-05T04:14:16Z",
-      "scrape_date": "2026-05-06T09:16:10.572125Z",
-      "stabilities": [
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "4.4.1",
-      "outputs_to_install": [
-        "man",
-        "out"
-      ],
-      "outputs": {
-        "doc": "/nix/store/8cga3r53093x6yzzayqqjcd2ip2bb6gc-gnumake-4.4.1-doc",
-        "info": "/nix/store/gdg79wm2j8g86d0vilbmwa6sjvdnwysw-gnumake-4.4.1-info",
-        "man": "/nix/store/4jk8w4gsl2d2vgrpi5c8grcyx5h6k1br-gnumake-4.4.1-man",
-        "out": "/nix/store/4sgv9nplhrys2a88lfxw1swlj7kn4v54-gnumake-4.4.1"
-      },
-      "system": "x86_64-darwin",
       "group": "toplevel",
       "priority": 5
     },
@@ -272,12 +222,15 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T09:52:25.542301Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
       "version": "4.4.1",
       "outputs_to_install": [
         "man",
+        "out",
+        "out",
         "out",
         "out",
         "out"
@@ -288,6 +241,74 @@
         "info": "/nix/store/jx8cp7ifpjv63q2rqdwby1qq84fs94lk-gnumake-4.4.1-info",
         "man": "/nix/store/5xxknr9d7fgm7j2pppvh410nh5jjgq72-gnumake-4.4.1-man",
         "out": "/nix/store/0rn2xh3zciwdr8sjg79ir79dbr6lnmfb-gnumake-4.4.1"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "mesa",
+      "broken": false,
+      "derivation": "/nix/store/8v3mng6fdy9cs5v68ram8px1gfablsp1-mesa-26.0.6.drv",
+      "description": "Open source 3D graphics library",
+      "install_id": "mesa",
+      "license": "[ MIT ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=549bd84d6279f9852cae6225e372cc67fb91a4c1",
+      "name": "mesa-26.0.6",
+      "pname": "mesa",
+      "rev": "549bd84d6279f9852cae6225e372cc67fb91a4c1",
+      "rev_count": 992384,
+      "rev_date": "2026-05-05T04:14:16Z",
+      "scrape_date": "2026-05-06T08:44:19.505966Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "26.0.6",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "cross_tools": "/nix/store/wifcrg4bfm4yrwa3ikf5gvsz6hml1jzb-mesa-26.0.6-cross_tools",
+        "debug": "/nix/store/j740nh8ssgpzdkni3w2cciwv1zccqwya-mesa-26.0.6-debug",
+        "opencl": "/nix/store/302ypi8jmy355jwxv0ingibxrand4nzb-mesa-26.0.6-opencl",
+        "out": "/nix/store/smc0wiswnqww59pdwfs84d30gwas5xv3-mesa-26.0.6",
+        "spirv2dxil": "/nix/store/z2acj05p36sh014ycxvhkjsa7l7jx5w9-mesa-26.0.6-spirv2dxil"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "mesa",
+      "broken": false,
+      "derivation": "/nix/store/q3cpg96r1y9q4qw5h38xaqhda7cn34lq-mesa-26.0.6.drv",
+      "description": "Open source 3D graphics library",
+      "install_id": "mesa",
+      "license": "[ MIT ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=549bd84d6279f9852cae6225e372cc67fb91a4c1",
+      "name": "mesa-26.0.6",
+      "pname": "mesa",
+      "rev": "549bd84d6279f9852cae6225e372cc67fb91a4c1",
+      "rev_count": 992384,
+      "rev_date": "2026-05-05T04:14:16Z",
+      "scrape_date": "2026-05-06T09:52:59.008344Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "26.0.6",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "cross_tools": "/nix/store/sf9m53nmyahp6808dsxfjfsijp1f66m2-mesa-26.0.6-cross_tools",
+        "debug": "/nix/store/mm8n7kb5y2aghhlzsm9skh088z84m54g-mesa-26.0.6-debug",
+        "opencl": "/nix/store/wlqxhclrdc7mg2m4q1c1h9nha3v7j9a3-mesa-26.0.6-opencl",
+        "out": "/nix/store/b793hmy0383vxaax7hiaslzmizzd3pmg-mesa-26.0.6",
+        "spirv2dxil": "/nix/store/19im5pwf5xdwbxikmp0l69xyb7qv7xsb-mesa-26.0.6-spirv2dxil"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -308,6 +329,7 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T08:07:39.837666Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -338,6 +360,7 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T08:44:22.689758Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -356,36 +379,6 @@
     {
       "attr_path": "nodejs_22",
       "broken": false,
-      "derivation": "/nix/store/0y4ibzz247xhp9qy6fq9nvflganyxfxk-nodejs-22.22.2.drv",
-      "description": "Event-driven I/O framework for the V8 JavaScript engine",
-      "install_id": "nodejs_22",
-      "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=549bd84d6279f9852cae6225e372cc67fb91a4c1",
-      "name": "nodejs-22.22.2",
-      "pname": "nodejs_22",
-      "rev": "549bd84d6279f9852cae6225e372cc67fb91a4c1",
-      "rev_count": 992384,
-      "rev_date": "2026-05-05T04:14:16Z",
-      "scrape_date": "2026-05-06T09:16:33.775886Z",
-      "stabilities": [
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "22.22.2",
-      "outputs_to_install": [
-        "out",
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/5b95ias241mw7bp4bindlc5xxn66phjy-nodejs-22.22.2"
-      },
-      "system": "x86_64-darwin",
-      "group": "toplevel",
-      "priority": 5
-    },
-    {
-      "attr_path": "nodejs_22",
-      "broken": false,
       "derivation": "/nix/store/wghknzpsi55q382zl0x1b4kxi48b791f-nodejs-22.22.2.drv",
       "description": "Event-driven I/O framework for the V8 JavaScript engine",
       "install_id": "nodejs_22",
@@ -398,11 +391,13 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T09:53:02.383579Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
       "version": "22.22.2",
       "outputs_to_install": [
+        "out",
         "out",
         "out"
       ],
@@ -428,6 +423,7 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T08:07:39.843911Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -457,6 +453,7 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T08:44:22.696919Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -468,35 +465,6 @@
         "out": "/nix/store/gyx7azlqyklgzcicq83pw13a2xm7ym0m-nodemon-3.1.14"
       },
       "system": "aarch64-linux",
-      "group": "toplevel",
-      "priority": 5
-    },
-    {
-      "attr_path": "nodemon",
-      "broken": false,
-      "derivation": "/nix/store/frr63kcmmr29f18nzq13sfp35fwj27pa-nodemon-3.1.14.drv",
-      "description": "Simple monitor script for use during development of a Node.js app",
-      "install_id": "nodemon",
-      "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=549bd84d6279f9852cae6225e372cc67fb91a4c1",
-      "name": "nodemon-3.1.14",
-      "pname": "nodemon",
-      "rev": "549bd84d6279f9852cae6225e372cc67fb91a4c1",
-      "rev_count": 992384,
-      "rev_date": "2026-05-05T04:14:16Z",
-      "scrape_date": "2026-05-06T09:16:33.781310Z",
-      "stabilities": [
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "3.1.14",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/aa7c7k4fb001j7cgmgahgbr6d8ifq81k-nodemon-3.1.14"
-      },
-      "system": "x86_64-darwin",
       "group": "toplevel",
       "priority": 5
     },
@@ -515,6 +483,7 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T09:53:02.391017Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -544,6 +513,7 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T08:07:44.830708Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -573,6 +543,7 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T08:44:29.571907Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -584,35 +555,6 @@
         "out": "/nix/store/pc5lfcsgscy03x4qh1b090qxy9pwm22i-openscad-unstable-2021.01-unstable-2026-02-25"
       },
       "system": "aarch64-linux",
-      "group": "toplevel",
-      "priority": 5
-    },
-    {
-      "attr_path": "openscad-unstable",
-      "broken": false,
-      "derivation": "/nix/store/ar1dn6vx4xv58xp5d08h68d4amdx9sdq-openscad-unstable-2021.01-unstable-2026-02-25.drv",
-      "description": "3D parametric model compiler (unstable)",
-      "install_id": "openscad-unstable",
-      "license": "GPL-3.0",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=549bd84d6279f9852cae6225e372cc67fb91a4c1",
-      "name": "openscad-unstable-2021.01-unstable-2026-02-25",
-      "pname": "openscad-unstable",
-      "rev": "549bd84d6279f9852cae6225e372cc67fb91a4c1",
-      "rev_count": 992384,
-      "rev_date": "2026-05-05T04:14:16Z",
-      "scrape_date": "2026-05-06T09:16:38.842010Z",
-      "stabilities": [
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "2026-02-25",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/pzpxq8hwbbji9cndh18z2bbhl7n331p5-openscad-unstable-2021.01-unstable-2026-02-25"
-      },
-      "system": "x86_64-darwin",
       "group": "toplevel",
       "priority": 5
     },
@@ -631,6 +573,7 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T09:53:09.395986Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -660,6 +603,7 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T08:47:29.541586Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,
@@ -689,6 +633,7 @@
       "rev_date": "2026-05-05T04:14:16Z",
       "scrape_date": "2026-05-06T09:56:06.915398Z",
       "stabilities": [
+        "staging",
         "unstable"
       ],
       "unfree": false,

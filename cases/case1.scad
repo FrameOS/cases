@@ -819,7 +819,7 @@ module case_holes() {
         translate([case_hole_bottom_left_offset + panel_border_left + case_inner_padding_left - 0.11, panel_border_top + panel_height_with_clearance - case_inner_padding_bottom - 0.11, -0.11 + case_hole_top_depth])
         cube([
             case_hole_bottom_left + 0.22,
-            panel_border_top + case_inner_padding_top + 0.22,
+            panel_border_bottom + case_inner_padding_bottom + 0.22,
             case_depth - case_hole_top_depth - case_hole_bottom_depth + 0.22
         ]);
     }
@@ -827,7 +827,7 @@ module case_holes() {
         translate([-case_hole_bottom_right_offset + panel_border_left + panel_width_with_clearance - case_inner_padding_right - case_hole_bottom_right - 0.11, panel_border_top + panel_height_with_clearance - case_inner_padding_bottom - 0.11, -0.11 + case_hole_top_depth])
         cube([
             case_hole_bottom_right + 0.22,
-            panel_border_top + case_inner_padding_top + 0.22,
+            panel_border_bottom + case_inner_padding_bottom + 0.22,
             case_depth - case_hole_top_depth - case_hole_bottom_depth + 0.22
         ]);
     }   

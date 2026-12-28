@@ -21,3 +21,11 @@ jobs:
 
       - name: Render and check snapshots
         run: flox activate -- npm run test:visual
+
+      - name: Upload rendered snapshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-regressions
+          path: visual-regressions/
+          if-no-files-found: ignore

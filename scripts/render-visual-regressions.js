@@ -88,6 +88,22 @@ function commandExists(command) {
   return result.status === 0;
 }
 
+// OpenSCAD from Flox can't see the system's graphics drivers, so point it at Mesa
+// from the Flox environment.
+function mesaEnvironment() {
+  if (process.env.__EGL_VENDOR_LIBRARY_DIRS || !process.env.FLOX_ENV) {
+    return {};
+  }
+
+  const vendorDir = path.join(
+    process.env.FLOX_ENV,
+    "share/glvnd/egl_vendor.d"
+  );
+  return fs.existsSync(vendorDir)
+    ? { __EGL_VENDOR_LIBRARY_DIRS: vendorDir }
+    : {};
+}
+
 function openscadEnvironment() {
   if (process.platform !== "linux") {
     return process.env;
@@ -96,6 +112,7 @@ function openscadEnvironment() {
   return {
     ...process.env,
     LIBGL_ALWAYS_SOFTWARE: process.env.LIBGL_ALWAYS_SOFTWARE || "1",
+    ...mesaEnvironment(),
   };
 }
 
@@ -115,13 +132,20 @@ function openscadInvocation(args) {
     process.env.FRAMEOS_VISUAL_XVFB !== "0" &&
     commandExists("xvfb-run");
 
+  // OpenSCAD's multithreading changes a few pixels from run to run, so keep it on
+  // one CPU to get repeatable snapshots.
+  const command =
+    process.platform === "linux" && commandExists("taskset")
+      ? ["taskset", "-c", "0", openscadCommand, ...args]
+      : [openscadCommand, ...args];
+
   if (!shouldUseXvfb) {
-    return { command: openscadCommand, args };
+    return { command: command[0], args: command.slice(1) };
   }
 
   return {
     command: "xvfb-run",
-    args: ["-a", "-s", xvfbServerArgs, openscadCommand, ...args],
+    args: ["-a", "-s", xvfbServerArgs, ...command],
   };
 }
 
@@ -213,7 +237,7 @@ function assertSnapshotsClean() {
     console.error("Visual regression snapshots are out of date:");
     process.stderr.write(status.stdout);
     console.error(
-      "\nRun `flox activate -- npm run render:visual` and commit the resulting PNG changes."
+      "\nRun `flox activate -- npm run render:visual` on x86-64 Linux and commit the resulting PNG changes,\nor commit the `visual-regressions` artifact from the failed GitHub Actions run."
     );
     process.exit(1);
   }
