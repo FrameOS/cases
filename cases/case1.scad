@@ -309,8 +309,7 @@ side_button_hole_gap = 0.3; // How much more to carve out of the hole
 side_button_fillet_radius = 0.0; // Radius of the fillet on the button
 
 /* [Rear buttons] */
-rear_button_positions = []; // [x, y] button centres measured from the case origin
-rear_button_switch_protrusion = 2; // Switch height above the PCB surface
+rear_button_positions = []; // [x, y] button centers measured from the case origin
 rear_button_switch_gap = 6; // Inside back surface to unpressed switch face; measure before use
 rear_button_tip_diameter = 2.4;
 rear_button_tip_size = []; // Optional [width, height] for a rectangular tip
@@ -1089,7 +1088,6 @@ module case() {
                     usb_cutout_back_wall_thickness + 0.22, 
                 ]);
             }
-
         }
 
         if (hole_cutout) {
@@ -1732,6 +1730,14 @@ module caseWithKickstand(show_case=true, show_stand=true, stand_rotation=kicksta
     }
 }
 
+// The kickstand by itself, lying on its back with the hinge openings up
+module separateKickstand() {
+    color(kickstand_color)
+    translate([-frame_full_width / 2, frame_full_height / 2, case_depth + back_depth])
+    rotate([180, 0, 0])
+    caseWithKickstand(show_case=false, stand_rotation=0);
+}
+
 /*****************************************************************************/
 /*                              Utility                                      */
 /*****************************************************************************/
@@ -2149,21 +2155,22 @@ module backplateAccessHoles() {
 }
 
 function rear_button_dimensions_valid() =
-        rear_button_tip_diameter > 0 &&
-            (len(rear_button_tip_size) == 0 ||
-                (len(rear_button_tip_size) == 2 && rear_button_tip_size[0] > 0 &&
-                    rear_button_tip_size[1] > 0 &&
-                    norm(rear_button_tip_size) < rear_button_head_diameter)) &&
-            rear_button_head_diameter > rear_button_tip_diameter &&
-            rear_button_flange_diameter > rear_button_head_diameter + 2 * rear_button_hole_gap &&
-            rear_button_hole_gap > 0 && rear_button_flange_depth > 0 &&
-            rear_button_guide_depth >= 0 && rear_button_guide_wall > 0 &&
-            rear_button_extrude > 0 && rear_button_rest_clearance > 0 &&
-            rear_button_travel > rear_button_rest_clearance &&
-            rear_button_switch_gap > rear_button_guide_depth + rear_button_flange_depth + rear_button_rest_clearance &&
-            back_depth > 0 && case_depth > rear_button_flange_depth + rear_button_travel +
-                rear_button_guide_depth + (rear_button_flange_diameter - rear_button_head_diameter) / 2;
+    rear_button_tip_diameter > 0 &&
+    (len(rear_button_tip_size) == 0 ||
+        (len(rear_button_tip_size) == 2 && rear_button_tip_size[0] > 0 &&
+            rear_button_tip_size[1] > 0 &&
+            norm(rear_button_tip_size) < rear_button_head_diameter)) &&
+    rear_button_head_diameter > rear_button_tip_diameter &&
+    rear_button_flange_diameter > rear_button_head_diameter + 2 * rear_button_hole_gap &&
+    rear_button_hole_gap > 0 && rear_button_flange_depth > 0 &&
+    rear_button_guide_depth >= 0 && rear_button_guide_wall > 0 &&
+    rear_button_extrude > 0 && rear_button_rest_clearance > 0 &&
+    rear_button_travel > rear_button_rest_clearance &&
+    rear_button_switch_gap > rear_button_guide_depth + rear_button_flange_depth + rear_button_rest_clearance &&
+    back_depth > 0 && case_depth > rear_button_flange_depth + rear_button_travel +
+        rear_button_guide_depth + (rear_button_flange_diameter - rear_button_head_diameter) / 2;
 
+// How far the button drops outwards before its flange rests on the tapered seat
 function rear_button_seat_offset() =
     (rear_button_flange_depth + 0.01) * rear_button_hole_gap /
         ((rear_button_flange_diameter - rear_button_head_diameter) / 2) - 0.01;
@@ -2203,23 +2210,21 @@ module rearButtonHoles() {
 module rearButtons() {
     if (len(rear_button_positions) > 0) {
         assert(rear_button_dimensions_valid(), "Invalid rear button dimensions");
+        head_height = back_depth + rear_button_guide_depth + rear_button_extrude;
+        tip_height = rear_button_switch_gap - rear_button_guide_depth - rear_button_flange_depth -
+            rear_button_rest_clearance + rear_button_seat_offset() + 0.01;
         for (index = [0 : len(rear_button_positions) - 1]) {
             translate([index * (rear_button_flange_diameter + 2), 0, 0]) {
-                cylinder(d = rear_button_head_diameter,
-                    h = back_depth + rear_button_guide_depth + rear_button_extrude);
-                translate([0, 0, back_depth + rear_button_guide_depth + rear_button_extrude - 0.01])
+                cylinder(d = rear_button_head_diameter, h = head_height);
+                translate([0, 0, head_height - 0.01])
                 cylinder(d1 = rear_button_head_diameter, d2 = rear_button_flange_diameter,
                     h = rear_button_flange_depth + 0.01);
-                translate([0, 0, back_depth + rear_button_guide_depth + rear_button_extrude + rear_button_flange_depth - 0.01])
+                translate([0, 0, head_height + rear_button_flange_depth - 0.01])
                 if (len(rear_button_tip_size) == 0) {
-                    cylinder(d = rear_button_tip_diameter,
-                        h = rear_button_switch_gap - rear_button_guide_depth - rear_button_flange_depth -
-                            rear_button_rest_clearance + rear_button_seat_offset() + 0.01);
+                    cylinder(d = rear_button_tip_diameter, h = tip_height);
                 } else {
                     translate([-rear_button_tip_size[0] / 2, -rear_button_tip_size[1] / 2, 0])
-                    cube([rear_button_tip_size[0], rear_button_tip_size[1],
-                        rear_button_switch_gap - rear_button_guide_depth - rear_button_flange_depth -
-                            rear_button_rest_clearance + rear_button_seat_offset() + 0.01]);
+                    cube([rear_button_tip_size[0], rear_button_tip_size[1], tip_height]);
                 }
             }
         }
@@ -2513,11 +2518,9 @@ difference() {
         }
 
         if (view_mode == "only_kickstand") {
-            if (kickstand) {
-                translate([-frame_full_width / 2, frame_full_height / 2, case_depth + back_depth])
-                rotate([180, 0, 0])
-                caseWithKickstand(show_case=false, stand_rotation=0);
-            }
+            assert(kickstand && kickstand_separate,
+                "only_kickstand needs kickstand and kickstand_separate: a print-in-place stand can't be fitted to the case");
+            separateKickstand();
         } else if (view_mode == "only_rear_buttons") {
             rearButtons();
         } else if (view_mode != "only_panel_cover") {
@@ -2538,10 +2541,20 @@ difference() {
                 caseThickBorder();
             } else { 
                 if (kickstand) {
-                    caseWithKickstand(show_stand=!kickstand_separate || (view_mode != "print_vertical" && view_mode != "print_horizontal" && view_mode != "only_case"));
+                    caseWithKickstand(show_stand=!kickstand_separate || view_mode == "stacked" || view_mode == "stacked_case" || view_mode == "exploded");
                 } else {
                     case();
                 };
+            }
+
+            // Separate kickstand, on the other side of the case from the panel cover
+            if (kickstand && kickstand_separate && (view_mode == "print_vertical" || view_mode == "print_horizontal")) {
+                translate(
+                    view_mode == "print_vertical"
+                    ? [0, case_depth + back_depth + print_gap + frame_full_height / 2, 0]
+                    : [0, frame_full_height + print_gap, -case_depth - back_depth]
+                )
+                separateKickstand();
             }
 
             if (view_mode != "only_thick_border") {

@@ -19,6 +19,13 @@ Features a kickstand. The case depth for electronics is 12mm.
 
 ![7in3e](./images/mark1/7in3e-model.png)
 
+### Pimoroni 7.3" Spectra 6 color
+
+The case depth for electronics is 12mm. There are two versions:
+
+- `pimoroni.7in3.spectra.12mm.scad`: side buttons and a print in place kickstand
+- `pimoroni.7in3.spectra.12mm.rear-buttons.scad`: buttons on the back, a removable kickstand and a USB pocket for a USB-C breakout board
+
 ### Waveshare 13.3" E Spectra 6 color
 
 The case depth for electronics is 10mm.
